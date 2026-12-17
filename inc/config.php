@@ -11,7 +11,7 @@ define('BDD_UTILISATEUR', 'root');   // sous WAMP/XAMPP : root
 define('BDD_MOT_DE_PASSE', '');      // sous WAMP/XAMPP : vide ; sous MAMP : root
 
 // Nom de l'application, affiché dans l'en-tête et l'onglet du navigateur
-define('APP_NOM', 'BiblioSio');
+define('APP_NOM', 'Game Loc');
 
 // Nombre de livres par page dans le catalogue
 define('LIVRES_PAR_PAGE', 12);
