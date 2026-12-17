@@ -16,7 +16,7 @@ $livre = $id ? trouver_livre($bdd, $id) : null;
 $etatsValides = array_map('intval', array_column(liste_etats($bdd), 'CdETAT'));
 
 if ($livre === null || !in_array($etat, $etatsValides, true)) {
-    flash('erreur', 'Changement impossible : livre ou état inconnu.');
+    flash('erreur', 'Changement impossible : jeu ou état inconnu.');
     rediriger('maitresse.php');
 }
 

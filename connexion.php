@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['maitresse_id']    = (int) $compte['IdMAITRESSE'];
             $_SESSION['maitresse_login'] = $compte['LoginMaitresse'];
             unset($_SESSION['echecs_connexion'], $_SESSION['dernier_echec']);
-            flash('succes', 'Bienvenue dans l\'espace maîtresse !');
+            flash('succes', 'Bienvenue dans l\'espace admin !');
             rediriger('maitresse.php');
         }
 
@@ -54,7 +54,7 @@ $iconePage  = 'utilisateur';
 require __DIR__ . '/inc/entete.php';
 ?>
 
-<p>Cet espace est réservé à la maîtresse : il permet d'ajouter, de modifier et de retirer des livres.</p>
+<p>Cet espace est réservé à l'admin : il permet d'ajouter, de modifier et de retirer des jeux.</p>
 
 <?php if ($erreur): ?>
     <div class="alerte alerte-erreur" role="alert"><?= e($erreur) ?></div>

@@ -18,25 +18,25 @@ $livres = $bdd->query(
      ORDER BY L.TitreLivre'
 )->fetchAll();
 
-$titrePage  = 'Espace maîtresse';
+$titrePage  = 'Espace admin';
 $pageActive = 'maitresse';
 $iconePage  = 'maitresse';
 require __DIR__ . '/inc/entete.php';
 ?>
 
 <p class="actions">
-    <a class="bouton" href="livre_form.php"><?= icone('plus') ?> Ajouter un livre</a>
+    <a class="bouton" href="livre_form.php"><?= icone('plus') ?> Ajouter un jeu</a>
 </p>
 
-<h2>Les <?= count($livres) ?> livres de la bibliothèque</h2>
+<h2>Les <?= count($livres) ?> jeux du catalogue</h2>
 
 <div class="tableau-defilant">
     <table class="tableau">
-        <caption class="visuellement-cache">Liste des livres avec leur état et les actions possibles</caption>
+        <caption class="visuellement-cache">Liste des jeux avec leur état et les actions possibles</caption>
         <thead>
             <tr>
                 <th scope="col">N°</th>
-                <th scope="col">Couverture</th>
+                <th scope="col">Jaquette</th>
                 <th scope="col">Titre</th>
                 <th scope="col">État</th>
                 <th scope="col">Actions</th>

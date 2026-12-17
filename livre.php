@@ -8,7 +8,7 @@ $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $livre = $id ? trouver_livre($bdd, $id) : null;
 
 if ($livre === null) {
-    flash('erreur', 'Ce livre n\'existe pas (ou plus) dans la bibliothèque.');
+    flash('erreur', 'Ce jeu n\'existe pas (ou plus) dans la catalogue.');
     rediriger('catalogue.php');
 }
 
@@ -59,11 +59,11 @@ require __DIR__ . '/inc/entete.php';
 </div>
 
 <?php if ((int) $livre['CdETAT'] === ETAT_DISPONIBLE): ?>
-    <p class="encart encart-ok">Ce livre est sur l'étagère : demande-le à la maîtresse pour l'emprunter.</p>
+    <p class="encart encart-ok">Ce jeu est sur l'étage : demande-le à l'admin pour louer.</p>
 <?php elseif ((int) $livre['CdETAT'] === ETAT_EMPRUNTE): ?>
-    <p class="encart encart-attente">Ce livre est déjà emprunté. Patience, il reviendra bientôt !</p>
+    <p class="encart encart-attente">Ce jeu est déjà emprunté. Patience, il reviendra bientôt !</p>
 <?php else: ?>
-    <p class="encart encart-neutre">Ce livre n'est pas disponible pour le moment.</p>
+    <p class="encart encart-neutre">Ce jeu n'est pas disponible pour le moment.</p>
 <?php endif; ?>
 
 <p class="actions">

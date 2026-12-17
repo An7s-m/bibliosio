@@ -63,7 +63,7 @@ function url_page(int $numero, string $q, ?int $etat): string
     return 'catalogue.php' . ($p ? '?' . http_build_query($p) : '');
 }
 
-$titrePage  = $etat === ETAT_DISPONIBLE && $q === '' ? 'Livres disponibles' : 'Catalogue';
+$titrePage  = $etat === ETAT_DISPONIBLE && $q === '' ? 'Jeux disponibles' : 'Catalogue';
 $pageActive = $etat === ETAT_DISPONIBLE && $q === '' ? 'dispo' : 'catalogue';
 $iconePage  = $pageActive === 'dispo' ? 'dispo' : 'catalogue';
 require __DIR__ . '/inc/entete.php';
@@ -71,8 +71,8 @@ require __DIR__ . '/inc/entete.php';
 
 <form class="filtres" action="catalogue.php" method="get" role="search">
     <div class="filtre">
-        <label for="q">Titre</label>
-        <input type="search" id="q" name="q" value="<?= e($q) ?>" placeholder="Tape un titre…">
+        <label for="q">Jeu</label>
+        <input type="search" id="q" name="q" value="<?= e($q) ?>" placeholder="Cherche un banger…">
     </div>
     <div class="filtre">
         <label for="etat">État</label>
@@ -92,7 +92,7 @@ require __DIR__ . '/inc/entete.php';
 </form>
 
 <p class="nb-resultats" role="status">
-    <?= $nbResultats ?> livre<?= $nbResultats > 1 ? 's' : '' ?>
+    <?= $nbResultats ?> jeu<?= $nbResultats > 1 ? 'x' : '' ?>
     <?php if ($q !== ''): ?> pour « <?= e($q) ?> »<?php endif; ?>
     <?php if ($etat !== null): ?> · <?= e($libellesEtats[$etat]) ?><?php endif; ?>
 </p>
@@ -104,7 +104,7 @@ require __DIR__ . '/inc/entete.php';
         <?php endforeach; ?>
     </ul>
 <?php else: ?>
-    <p class="vide">Aucun livre ne correspond à ta recherche. Essaie un autre mot !</p>
+    <p class="vide">Aucun jeu ne correspond à ta recherche. Essaie un autre chose...</p>
 <?php endif; ?>
 
 <?php if ($nbPages > 1): ?>

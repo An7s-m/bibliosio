@@ -28,16 +28,16 @@ require __DIR__ . '/inc/entete.php';
 ?>
 
 <section>
-    <h2>La bibliothèque de la classe</h2>
+    <h2>Le monde du jeu vidéo</h2>
     <p>
-        Retrouve tous les livres de la classe, regarde lesquels sont
-        <strong>disponibles</strong> et choisis ta prochaine lecture.
-        La bibliothèque compte aujourd'hui <strong><?= $total ?> livre<?= $total > 1 ? 's' : '' ?></strong>,
+        Retrouve tous les jeux populaires du moment, regarde lesquels sont
+        <strong>disponibles</strong> et choisis ton prochain game.
+        La bibliothèque de jeu compte aujourd'hui <strong><?= $total ?> jeu<?= $total > 1 ? 'x' : '' ?></strong>,
         dont <strong><?= $nbDispo ?></strong> prêt<?= $nbDispo > 1 ? 's' : '' ?> à être emprunté<?= $nbDispo > 1 ? 's' : '' ?>.
     </p>
 
     <form class="recherche-principale" action="catalogue.php" method="get" role="search">
-        <label for="q">Quel livre cherches-tu ?</label>
+        <label for="q">Quel jeu cherches-tu ?</label>
         <div class="champ-recherche grand">
             <input type="search" id="q" name="q" placeholder="Tape un titre…">
             <button type="submit"><?= icone('recherche') ?> Chercher</button>
@@ -46,25 +46,25 @@ require __DIR__ . '/inc/entete.php';
 </section>
 
 <section>
-    <h2>Des livres qui t'attendent</h2>
+    <h2>Les jeux du moment</h2>
     <?php if ($selection): ?>
         <ul class="grille-livres">
             <?php foreach ($selection as $livre): ?>
                 <li><?php require __DIR__ . '/inc/carte_livre.php'; ?></li>
             <?php endforeach; ?>
         </ul>
-        <p><a class="bouton" href="catalogue.php?etat=<?= ETAT_DISPONIBLE ?>">Voir tous les livres disponibles <?= icone('fleche') ?></a></p>
+        <p><a class="bouton" href="catalogue.php?etat=<?= ETAT_DISPONIBLE ?>">Voir tous les jeux disponibles <?= icone('fleche') ?></a></p>
     <?php else: ?>
-        <p class="vide">Tous les livres sont empruntés pour le moment. Reviens bientôt !</p>
+        <p class="vide">Tous les jeux sont empruntés pour le moment. Reviens bientôt !</p>
     <?php endif; ?>
 </section>
 
 <section>
     <h2>Comment ça marche ?</h2>
     <ol class="etapes">
-        <li><span><strong>Je cherche</strong> un livre dans le catalogue.</span></li>
+        <li><span><strong>Je cherche</strong> un jeu dans le catalogue.</span></li>
         <li><span><strong>Je vérifie</strong> qu'il est marqué <?= badge_etat(ETAT_DISPONIBLE, 'Disponible') ?>.</span></li>
-        <li><span><strong>Je le demande</strong> à la maîtresse, qui note l'emprunt.</span></li>
+        <li><span><strong>Je le demande</strong> à l'admin, qui note la location.</span></li>
     </ol>
 </section>
 

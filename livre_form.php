@@ -14,7 +14,7 @@ $livre = null;
 if ($id !== null) {
     $livre = trouver_livre($bdd, $id);
     if ($livre === null) {
-        flash('erreur', 'Ce livre n\'existe pas.');
+        flash('erreur', 'Ce jeu n\'existe pas.');
         rediriger('maitresse.php');
     }
 }
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $req = $bdd->prepare('INSERT INTO LIVRE (TitreLivre, CdETAT, ImageLivre) VALUES (:titre, :etat, :image)');
                 $req->execute(['titre' => $titre, 'etat' => $cdEtat, 'image' => $image]);
                 $id = (int) $bdd->lastInsertId();
-                flash('succes', '« ' . $titre . ' » a été ajouté à la bibliothèque.');
+                flash('succes', '« ' . $titre . ' » a été ajouté à la catalogue.');
             } else {
                 $req = $bdd->prepare('UPDATE LIVRE SET TitreLivre = :titre, CdETAT = :etat, ImageLivre = :image WHERE IdLIVRE = :id');
                 $req->execute(['titre' => $titre, 'etat' => $cdEtat, 'image' => $image, 'id' => $id]);
@@ -102,10 +102,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$titrePage  = $livre ? 'Modifier un livre' : 'Ajouter un livre';
+$titrePage  = $livre ? 'Modifier un jeu' : 'Ajouter un jeu';
 $pageActive = 'maitresse';
 $iconePage  = $livre ? 'crayon' : 'plus';
-$filAriane  = ['Espace maîtresse' => 'maitresse.php'];
+$filAriane  = ['Espace admin' => 'maitresse.php'];
 require __DIR__ . '/inc/entete.php';
 ?>
 
@@ -120,7 +120,7 @@ require __DIR__ . '/inc/entete.php';
     <?= csrf_champ() ?>
 
     <div class="champ">
-        <label for="titre">Titre du livre <span class="obligatoire">*</span></label>
+        <label for="titre">Titre du jeu <span class="obligatoire">*</span></label>
         <input type="text" id="titre" name="titre" value="<?= e($titre) ?>" maxlength="100" required>
     </div>
 
@@ -136,19 +136,19 @@ require __DIR__ . '/inc/entete.php';
     </div>
 
     <div class="champ">
-        <label for="couverture">Couverture (facultative)</label>
+        <label for="couverture">Jaquette (facultative)</label>
         <?php if ($livre): ?>
             <div class="apercu-couverture"><?= couverture($livre, 'mini') ?></div>
         <?php endif; ?>
         <input type="file" id="couverture" name="couverture" accept="image/jpeg,image/png,image/webp,image/gif">
-        <p class="aide">Image JPG, PNG, WEBP ou GIF de moins de 2 Mo. Sans image, une couverture colorée est créée automatiquement.</p>
+        <p class="aide">Image JPG, PNG, WEBP ou GIF de moins de 2 Mo. Sans image, une jaquette est créée automatiquement.</p>
         <?php if ($livre && fichier_couverture($livre['ImageLivre'])): ?>
-            <label class="case"><input type="checkbox" name="retirer_image" value="1"> Retirer la couverture actuelle</label>
+            <label class="case"><input type="checkbox" name="retirer_image" value="1"> Retirer la jaquette actuelle</label>
         <?php endif; ?>
     </div>
 
     <p class="actions">
-        <button type="submit" class="bouton"><?= $livre ? 'Enregistrer les modifications' : 'Ajouter le livre' ?></button>
+        <button type="submit" class="bouton"><?= $livre ? 'Enregistrer les modifications' : 'Ajouter le jeu' ?></button>
         <a class="bouton bouton-secondaire" href="maitresse.php">Annuler</a>
     </p>
 </form>

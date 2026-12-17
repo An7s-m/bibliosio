@@ -16,15 +16,15 @@ $compteurs = $bdd->query(
         <ul class="liens-compte">
             <?php if (est_connectee()): ?>
                 <li class="bonjour">Bonjour <?= e($_SESSION['maitresse_login']) ?></li>
-                <li><a href="maitresse.php"><?= icone('maitresse') ?> Espace maîtresse</a></li>
-                <li><a href="livre_form.php"><?= icone('plus') ?> Ajouter un livre</a></li>
+                <li><a href="maitresse.php"><?= icone('maitresse') ?> Espace admin</a></li>
+                <li><a href="livre_form.php"><?= icone('plus') ?> Ajouter un jeu</a></li>
                 <li><a href="deconnexion.php"><?= icone('sortie') ?> Se déconnecter</a></li>
             <?php else: ?>
                 <li><a href="connexion.php"><?= icone('utilisateur') ?> Se connecter</a></li>
             <?php endif; ?>
         </ul>
 
-        <h2 class="titre-colonne">Les livres par état</h2>
+        <h2 class="titre-colonne">Les jeux par état</h2>
         <ul class="liens-etats">
             <?php foreach ($compteurs as $c): ?>
                 <li>
@@ -37,9 +37,9 @@ $compteurs = $bdd->query(
         </ul>
 
         <form class="recherche-colonne" action="catalogue.php" method="get" role="search">
-            <label for="q-colonne">Chercher un titre</label>
+            <label for="q-colonne">Chercher un jeu</label>
             <div class="champ-recherche">
-                <input type="search" id="q-colonne" name="q" placeholder="Ex. : LIVRE A">
+                <input type="search" id="q-colonne" name="q" placeholder="Ex. : FORTNITE">
                 <button type="submit" aria-label="Lancer la recherche"><?= icone('recherche') ?></button>
             </div>
         </form>
@@ -50,8 +50,8 @@ $compteurs = $bdd->query(
     <ul>
         <li><a href="index.php">Accueil</a></li>
         <li><a href="catalogue.php">Catalogue</a></li>
-        <li><a href="catalogue.php?etat=<?= ETAT_DISPONIBLE ?>">Livres disponibles</a></li>
-        <li><a href="maitresse.php">Espace maîtresse</a></li>
+        <li><a href="catalogue.php?etat=<?= ETAT_DISPONIBLE ?>">Jeux disponibles</a></li>
+        <li><a href="maitresse.php">Espace Admin</a></li>
     </ul>
     <p><?= e(APP_NOM) ?> · Atelier professionnel BTS SIO SLAM · <?= date('Y') ?></p>
 </footer>

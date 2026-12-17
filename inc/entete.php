@@ -16,7 +16,7 @@ $menu = [
     'accueil'   => ['Accueil', 'index.php', 'accueil'],
     'catalogue' => ['Catalogue', 'catalogue.php', 'catalogue'],
     'dispo'     => ['Disponibles', 'catalogue.php?etat=' . ETAT_DISPONIBLE, 'dispo'],
-    'maitresse' => ['Espace maîtresse', 'maitresse.php', 'maitresse'],
+    'maitresse' => ['Espace admin', 'maitresse.php', 'maitresse'],
 ];
 ?>
 <!DOCTYPE html>
@@ -42,15 +42,7 @@ $menu = [
 
 <header class="entete">
     <a class="logo" href="index.php" aria-label="<?= e(APP_NOM) ?> - retour à l'accueil">
-        <svg class="logo-livre" viewBox="0 0 64 48" aria-hidden="true">
-            <path d="M32 10C24 4 12 4 4 8v34c8-4 20-4 28 2z" fill="#4b2483"/>
-            <path d="M32 10c8-6 20-6 28-2v34c-8-4-20-4-28 2z" fill="#e2401c"/>
-            <path d="M32 10v34" stroke="#fff" stroke-width="2"/>
-        </svg>
-        <span class="logo-texte">
-            <span class="logo-nom">Biblio<strong>Sio</strong></span>
-            <span class="logo-slogan">La bibliothèque de la classe</span>
-        </span>
+        <img class="logo-livre" src="images/loc.png" alt="<?= e(APP_NOM) ?>">
     </a>
 
     <button type="button" class="bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="menu-principal">
@@ -72,15 +64,7 @@ $menu = [
 </header>
 
 <div class="bandeau" aria-hidden="true">
-    <svg class="pile-livres" viewBox="0 0 160 110">
-        <rect x="18" y="86" width="124" height="18" rx="3" fill="#4b2483"/>
-        <rect x="26" y="66" width="108" height="18" rx="3" fill="#e2401c"/>
-        <rect x="14" y="46" width="118" height="18" rx="3" fill="#7a4fb8"/>
-        <rect x="34" y="26" width="96" height="18" rx="3" fill="#f2a541"/>
-        <path d="M60 22c10-14 30-14 40 0" stroke="#4b2483" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <rect x="22" y="90" width="6" height="10" fill="#fff" opacity=".5"/>
-        <rect x="30" y="70" width="6" height="10" fill="#fff" opacity=".5"/>
-    </svg>
+    <img class="pile-livres" src="images/manette.png" alt="">
 </div>
 
 <div class="mise-en-page">
