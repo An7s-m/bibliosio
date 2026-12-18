@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $req = $bdd->prepare('INSERT INTO LIVRE (TitreLivre, CdETAT, ImageLivre) VALUES (:titre, :etat, :image)');
                 $req->execute(['titre' => $titre, 'etat' => $cdEtat, 'image' => $image]);
                 $id = (int) $bdd->lastInsertId();
-                flash('succes', '« ' . $titre . ' » a été ajouté à la catalogue.');
+                flash('succes', '« ' . $titre . ' » a été ajouté au catalogue.');
             } else {
                 $req = $bdd->prepare('UPDATE LIVRE SET TitreLivre = :titre, CdETAT = :etat, ImageLivre = :image WHERE IdLIVRE = :id');
                 $req->execute(['titre' => $titre, 'etat' => $cdEtat, 'image' => $image, 'id' => $id]);

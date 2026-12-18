@@ -104,7 +104,7 @@ require __DIR__ . '/inc/entete.php';
         <?php endforeach; ?>
     </ul>
 <?php else: ?>
-    <p class="vide">Aucun jeu ne correspond à ta recherche. Essaie un autre chose...</p>
+    <p class="vide">Aucun jeu ne correspond à ta recherche. Essaie autre chose...</p>
 <?php endif; ?>
 
 <?php if ($nbPages > 1): ?>

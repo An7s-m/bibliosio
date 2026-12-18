@@ -14,5 +14,5 @@ session_destroy();
 
 // Tu rouvres une session neuve juste pour afficher le message.
 session_start();
-flash('info', 'Tu es déconnectée. À bientôt !');
+flash('info', 'Tu es déconnecté. À bientôt !');
 rediriger('index.php');

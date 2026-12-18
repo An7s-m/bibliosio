@@ -11,8 +11,8 @@
 --  la base, les tables, les clés et le jeu d'essai.
 --  Tu peux le relancer autant de fois que tu veux : il repart de zéro.
 --
---  Compte de la maîtresse créé :  identifiant  maitresse
---                                 mot de passe Biblio-CP-2026
+--  Compte de la maîtresse créé :  identifiant  #########
+--                                 mot de passe #########
 -- =====================================================================
 
 
@@ -64,11 +64,14 @@ CREATE TABLE ETAT (
 
 -- Tu crées la table ELEVE : une ligne par élève de la classe.
 CREATE TABLE ELEVE (
-   IdELEVE      INT           NOT NULL AUTO_INCREMENT,  -- tu numérotes automatiquement chaque élève
-   NomEleve     VARCHAR(45)   NOT NULL,                 -- le nom est obligatoire
-   PrenomEleve  VARCHAR(45)   NOT NULL,                 -- le prénom est obligatoire
-   ImageEleve   VARCHAR(255)  NULL,                     -- tu stockes le chemin de la photo (facultatif)
-   PRIMARY KEY (IdELEVE)
+      IdELEVE      INT           NOT NULL AUTO_INCREMENT,
+      NomEleve     VARCHAR(45)   NOT NULL,
+      PrenomEleve  VARCHAR(45)   NOT NULL,
+      ImageEleve   VARCHAR(255)  NULL,
+      LoginEleve   VARCHAR(45)   NULL,
+      MdpEleve     VARCHAR(255)  NULL,
+      PRIMARY KEY (IdELEVE),
+   UNIQUE (LoginEleve)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Tu crées la table LIVRE : une ligne par livre de la bibliothèque.
@@ -213,11 +216,11 @@ INSERT INTO `LIVRE` (`IdLIVRE`, `TitreLivre`, `CdETAT`, `ImageLivre`) VALUES
 -- S5bPlus - Tu insères le compte de la maîtresse.
 -- Le mot de passe Biblio-CP-2026 n'apparaît nulle part : tu stockes
 -- seulement son hash, fabriqué en PHP avec :
---    password_hash('Biblio-CP-2026', PASSWORD_DEFAULT)
+--    password_hash('##########', PASSWORD_DEFAULT)
 -- Pour changer de mot de passe, tu fabriques un nouveau hash et tu fais
 -- un UPDATE (voir le cours S5bPlus, défi 1, étape 1).
 INSERT INTO `MAITRESSE` (`LoginMaitresse`, `MdpMaitresse`) VALUES
-('maitresse', '$2y$10$yWDZWcN2EP3PpBVM./oll.YNRdj.OhvCoam7P9JdZUAm.4FG/qCY2');
+('admin', '$2y$12$v6DSuWH95R5HJzhCzdZAm..AV89ZYpXTHMtl8JQ.z3ZyF6WXrgVBG');
 
 
 -- ---------------------------------------------------------------------

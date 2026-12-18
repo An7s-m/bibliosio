@@ -28,6 +28,10 @@ $req = $bdd->prepare('SELECT COUNT(*) FROM EMPRUNT WHERE IdLIVRE = :id');
 $req->execute(['id' => $livre['IdLIVRE']]);
 $nbEmprunts = (int) $req->fetchColumn();
 
+$menu['compte'] = client_connecte()
+    ? ['Mes locations', 'mes_locations.php', 'utilisateur']
+    : ['Se connecter', 'client_connexion.php', 'utilisateur'];
+    
 $titrePage  = $livre['TitreLivre'];
 $pageActive = 'catalogue';
 $iconePage  = 'catalogue';
@@ -58,8 +62,25 @@ require __DIR__ . '/inc/entete.php';
     </dl>
 </div>
 
-<?php if ((int) $livre['CdETAT'] === ETAT_DISPONIBLE): ?>
-    <p class="encart encart-ok">Ce jeu est sur l'étage : demande-le à l'admin pour louer.</p>
+<?php if ($monEmprunt): ?>
+    <p class="encart encart-ok">Tu loues ce jeu. À rendre avant le <?= e(date_fr($monEmprunt['DatePrevue'])) ?>.</p>
+    <form method="post" action="client_rendre.php">
+        <?= csrf_champ() ?>
+        <input type="hidden" name="id" value="<?= (int) $livre['IdLIVRE'] ?>">
+        <button type="submit" class="bouton">Rendre ce jeu</button>
+    </form>
+<?php elseif ((int) $livre['CdETAT'] === ETAT_DISPONIBLE): ?>
+    <p class="encart encart-ok">Ce jeu est disponible : tu peux le louer pour <?= DUREE_LOCATION_JOURS ?> jours.</p>
+    <?php if (client_connecte()): ?>
+        <form method="post" action="client_louer.php">
+            <?= csrf_champ() ?>
+            <input type="hidden" name="id" value="<?= (int) $livre['IdLIVRE'] ?>">
+            <button type="submit" class="bouton">Louer ce jeu</button>
+        </form>
+    <?php else: ?>
+        <p><a class="bouton" href="client_connexion.php">Se connecter pour louer</a>
+           <a class="bouton bouton-secondaire" href="client_inscription.php">Créer un compte</a></p>
+    <?php endif; ?>
 <?php elseif ((int) $livre['CdETAT'] === ETAT_EMPRUNTE): ?>
     <p class="encart encart-attente">Ce jeu est déjà emprunté. Patience, il reviendra bientôt !</p>
 <?php else: ?>

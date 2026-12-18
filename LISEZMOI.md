@@ -22,7 +22,7 @@ Application web PHP de la bibliothèque de la classe (atelier professionnel BTS 
 4. Vérifie que PHP peut écrire dans `images/livres/` : c'est là que vont les couvertures envoyées.
 5. Ouvre `http://localhost/bibliosio/` dans le navigateur.
 
-Compte de la maîtresse créé par le script : identifiant `maitresse`, mot de passe `Biblio-CP-2026`. Change-le dès les premiers essais (nouveau hash avec `password_hash()` puis `UPDATE MAITRESSE`).
+Compte de la maîtresse créé par le script : identifiant `#######`, mot de passe `##########`. Change-le dès les premiers essais (nouveau hash avec `password_hash()` puis `UPDATE MAITRESSE`).
 
 PHP 8.0 ou plus est nécessaire, avec les extensions `pdo_mysql` et `fileinfo` (actives par défaut sous WAMP et XAMPP).
 

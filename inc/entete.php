@@ -18,6 +18,10 @@ $menu = [
     'dispo'     => ['Disponibles', 'catalogue.php?etat=' . ETAT_DISPONIBLE, 'dispo'],
     'maitresse' => ['Espace admin', 'maitresse.php', 'maitresse'],
 ];
+
+$menu['compte'] = client_connecte()
+    ? ['Mes locations', 'mes_locations.php', 'utilisateur']
+    : ['Se connecter', 'client_connexion.php', 'utilisateur'];
 ?>
 <!DOCTYPE html>
 <html lang="fr">

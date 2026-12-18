@@ -6,6 +6,7 @@
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/fonctions.php';
+require_once __DIR__ . '/client.php';
 
 // Tu rends le cookie de session plus sûr : inaccessible au JavaScript
 // (httponly) et non envoyé par les autres sites (samesite).
