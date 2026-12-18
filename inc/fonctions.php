@@ -75,7 +75,7 @@ function est_connectee(): bool
 function exiger_connexion(): void
 {
     if (!est_connectee()) {
-        flash('info', 'Connecte-toi pour accéder à l\'espace maîtresse.');
+        flash('info', 'Connecte-toi pour accéder à l\'espace admin.');
         rediriger('connexion.php');
     }
 }

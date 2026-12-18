@@ -31,7 +31,12 @@ $nbEmprunts = (int) $req->fetchColumn();
 $menu['compte'] = client_connecte()
     ? ['Mes locations', 'mes_locations.php', 'utilisateur']
     : ['Se connecter', 'client_connexion.php', 'utilisateur'];
-    
+$nbEmprunts = (int) $req->fetchColumn();
+
+$monEmprunt = client_connecte()
+    ? emprunt_en_cours($bdd, (int) $livre['IdLIVRE'], (int) $_SESSION['client_id'])
+    : null;
+
 $titrePage  = $livre['TitreLivre'];
 $pageActive = 'catalogue';
 $iconePage  = 'catalogue';

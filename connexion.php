@@ -54,7 +54,7 @@ $iconePage  = 'utilisateur';
 require __DIR__ . '/inc/entete.php';
 ?>
 
-<p>Cet espace est réservé à l'admin ou aux utilisateurs connectés.</p>
+<p>Cet espace est réservé à l'admin.</p>
 
 <?php if ($erreur): ?>
     <div class="alerte alerte-erreur" role="alert"><?= e($erreur) ?></div>
